@@ -38,15 +38,25 @@ source("code/vouchers_to_oracle.R")
 # 4. MUSEUM REQUEST: HAUL METADATA
 # ------------------------------------------------------------------------------
 
+# gets all specimen metadata for a given museum request, including haul-level and station-level data
 specimen_data <- get_specimen_metadata(
-  input_file = "data/requests/SpecimenListSIOBIC_AlaskaVouchers_2026.xlsx",
+  input_file = "data/requests/AFSC_2026_Smithsonian.xlsx",
   haul_data = all_haul,
-  cruise_col = "Cruise #",
-  vessel_col = "Vessel",
-  haul_col = "Haul #"
+  cruise_col = "cruise",
+  vessel_col = "vessel",
+  haul_col = "haul"
   )
 
 view(specimen_data)
+
+
+# gets all haul metadata for a given year, including haul-level and station-level data
+year_metadata <- get_all_metadata_for_year(
+  year = 2026,
+  haul_data = all_haul
+)
+
+view(year_metadata)
 
 
 # ------------------------------------------------------------------------------

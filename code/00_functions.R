@@ -1173,6 +1173,45 @@ get_specimen_metadata <- function(
   invisible(completed)
 }
 
+
+# ---------------------------------------------------------------------------
+#' Get All Metadata for a Given Year
+#'
+#' @param year A numeric value specifying the year for which to retrieve metadata.
+#'
+#' @return A \code{data.frame} containing all metadata for the specified year.
+#' @export
+get_all_metadata_for_year <- function(
+    year,
+    haul_data = all_haul,
+    output_file = here::here("output", "data requests", paste0("all_hauls_", year, "_completed.csv"))) {
+    
+    # ---------------------------------------------------------------------------
+    # Join with haul metadata and clean
+    # ---------------------------------------------------------------------------
+    
+    completed <- haul_data %>%
+      dplyr::filter(as.numeric(format(as.POSIXct(start_time), "%Y")) == year) %>%
+      dplyr::select(-dplyr::contains("join")) 
+    
+    
+    # ---------------------------------------------------------------------------
+    # Write output file
+    # ---------------------------------------------------------------------------
+    
+    message("Writing output file: ", output_file)
+    
+    readr::write_csv(completed, output_file)
+    
+    
+    # ---------------------------------------------------------------------------
+    # Return result
+    # ---------------------------------------------------------------------------
+    
+    invisible(completed)
+}
+
+
 # ---------------------------------------------------------------------------
 #' Get Species Code from Taxonomy Database
 #'
